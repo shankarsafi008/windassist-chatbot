@@ -5,45 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b2b">
 <meta name="description" content="WindAssist — wind turbine technical support chatbot.">
-<title>WindAssist | Chat</title>
+<title>WindAssist | Wind Turbine Support</title>
 <style>
-:root{color-scheme:dark;--bg:#071b2b;--text:#eef6fa;--muted:#a9bfcc;--accent:#55d6be}
+:root{color-scheme:dark;--line:#24475b;--text:#eef6fa;--muted:#a9bfcc;--accent:#55d6be}
 *{box-sizing:border-box}
-html,body{width:100%;min-height:100%;height:100%;margin:0;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:linear-gradient(145deg,#061522,#0a2638 60%,#071b2b)}
-.topbar{height:66px;display:flex;align-items:center;gap:12px;padding:0 26px;border-bottom:1px solid rgba(130,177,194,.18);background:#091f30;position:relative;z-index:10}
-.logo{width:38px;height:38px;display:grid;place-items:center;border:1px solid #3b827e;border-radius:12px;color:var(--accent);background:#103a46;font-size:20px}
-.brand{font-size:18px;font-weight:750;letter-spacing:.2px}.subtitle{margin-top:2px;color:var(--muted);font-size:11px;letter-spacing:1.1px}
-.welcome{position:absolute;top:82px;left:0;right:0;text-align:center;pointer-events:none;z-index:1}
-.welcome h1{margin:0 0 5px;font-size:clamp(18px,2.3vw,26px);font-weight:650;letter-spacing:-.5px}.welcome p{margin:0;color:var(--muted);font-size:12px}
-/* Let the Dialogflow chat panel use the full available browser area. */
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 80% 0%,#17435a 0,transparent 42%),linear-gradient(145deg,#061522,#0a2638 60%,#071b2b)}
+.shell{width:min(1080px,calc(100% - 40px));margin:auto;padding:38px 0 34px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:42px}
+.mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid #3b827e;border-radius:14px;color:var(--accent);background:#103a46;font-size:23px}
+.brand{font-size:20px;font-weight:750}.tag{color:var(--muted);font-size:12px;margin-top:3px}
+.hero{max-width:760px}.eyebrow{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-2px;margin:14px 0 16px}
+h1 span{color:var(--accent)}.intro{max-width:700px;color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(16,43,61,.82)}
+h2{margin:0 0 15px;font-size:16px}.topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic{padding:11px 12px;border-radius:11px;background:#15384b;color:#dceaf0;font-size:13px}
+.topic b{color:var(--accent);margin-right:7px}.examples{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.85}
+.chat-note{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:#7894a4;font-size:12px;line-height:1.6}
+/* Enlarge the Dialogflow Messenger panel as far as its supported layout allows. */
 df-messenger{
- position:fixed!important;z-index:5!important;top:66px!important;left:0!important;right:0!important;bottom:0!important;
- display:block!important;width:100vw!important;height:calc(100vh - 66px)!important;
- --df-messenger-chat-window-width:100vw;
- --df-messenger-chat-window-height:calc(100vh - 66px);
- --df-messenger-chat-window-position:fixed;
- --df-messenger-chat-window-offset:0;
- --df-messenger-chat-window-box-shadow:none;
- --df-messenger-chat-window-border-radius:0;
+ --df-messenger-chat-window-width: min(96vw, 1200px);
+ --df-messenger-chat-window-height: 88vh;
+ --df-messenger-chat-window-position: fixed;
+ --df-messenger-chat-window-offset: 2vh;
+ --df-messenger-chat-window-box-shadow: 0 12px 44px rgba(0,0,0,.35);
+ --df-messenger-chat-window-border-radius: 16px;
  --df-messenger-button-titlebar-color:#123b4c;
  --df-messenger-button-titlebar-font-color:#ffffff;
  --df-messenger-chat-background:#f7fafc;
  --df-messenger-font-color:#172b3a;
  --df-messenger-message-user-background:#d9f3ed;
  --df-messenger-message-bot-background:#eef3f6;
- --df-messenger-chat-border-radius:0;
- --df-messenger-chat-border:none;
 }
-@media(max-width:600px){
- .topbar{height:58px;padding:0 14px}.welcome{top:70px}
- df-messenger{top:58px!important;height:calc(100dvh - 58px)!important;--df-messenger-chat-window-width:100vw;--df-messenger-chat-window-height:calc(100dvh - 58px)}
+@media(max-width:700px){
+ .shell{width:calc(100% - 28px);padding-top:25px}
+ header{margin-bottom:34px}
+ .content{grid-template-columns:1fr}
+ df-messenger{--df-messenger-chat-window-width:100vw;--df-messenger-chat-window-height:100dvh;--df-messenger-chat-window-offset:0;--df-messenger-chat-window-border-radius:0}
 }
+@media(max-width:390px){.topics{grid-template-columns:1fr}}
 </style>
 <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
 </head>
 <body>
-<header class="topbar"><div class="logo" aria-hidden="true">↗</div><div><div class="brand">WindAssist</div><div class="subtitle">WIND TURBINE TECHNICAL SUPPORT</div></div></header>
-<section class="welcome"><h1>Your wind energy support assistant</h1><p>Ask about turbine components, operations, alarms, maintenance and safety.</p></section>
-<df-messenger chat-title="WindAssist" agent-id="88d4eb63-1f08-4636-883e-a872b613670c" language-code="en" expand="true"></df-messenger>
+<main class="shell">
+<header><div class="mark" aria-hidden="true">↗</div><div><div class="brand">WindAssist</div><div class="tag">WIND TURBINE TECHNICAL SUPPORT</div></div></header>
+<section class="hero"><div class="eyebrow">Wind energy • Operations • Maintenance</div><h1>Technical support for a <span>stronger</span> wind future.</h1><p class="intro">WindAssist is a learning and support chatbot designed to help wind-energy professionals explore turbine components, understand operating principles, assess common symptoms, and review maintenance and safety considerations.</p></section>
+<section class="content" aria-label="Chatbot information">
+<div class="panel"><h2>What can WindAssist help with?</h2><div class="topics">
+<div class="topic"><b>01</b> Turbine components</div><div class="topic"><b>02</b> Operating principles</div><div class="topic"><b>03</b> Alarm assessment</div><div class="topic"><b>04</b> Fault support</div><div class="topic"><b>05</b> Turbine status</div><div class="topic"><b>06</b> Maintenance</div><div class="topic"><b>07</b> Safety guidance</div><div class="topic"><b>08</b> Technical escalation</div>
+</div></div>
+<div class="panel"><h2>Try asking</h2><ul class="examples"><li>What are the major components of a wind turbine?</li><li>How does a gearbox work?</li><li>What can cause generator overheating?</li><li>How is turbine vibration monitored?</li><li>What safety precautions are needed during maintenance?</li></ul><p class="chat-note">Open the chat icon at the bottom-right of this page to start a conversation with WindAssist.</p></div>
+</section>
+<footer>WindAssist • Educational project demonstration. Always follow site-specific procedures, manufacturer documentation and applicable safety requirements.</footer>
+</main>
+<df-messenger chat-title="WindAssist" agent-id="88d4eb63-1f08-4636-883e-a872b613670c" language-code="en"></df-messenger>
 </body>
 </html>
