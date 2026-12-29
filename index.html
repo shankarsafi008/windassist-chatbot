@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b2b">
+<meta name="description" content="WindAssist — wind turbine technical support chatbot.">
+<title>WindAssist | Wind Turbine Support</title>
+<style>
+:root{color-scheme:dark;--bg:#071b2b;--panel:#102b3d;--line:#24475b;--text:#eef6fa;--muted:#a9bfcc;--accent:#55d6be}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 80% 0%,#17435a 0,transparent 42%),linear-gradient(145deg,#061522,#0a2638 60%,#071b2b)}
+.shell{width:min(1080px,calc(100% - 40px));margin:auto;padding:52px 0 40px}header{display:flex;align-items:center;gap:14px;margin-bottom:64px}.mark{width:46px;height:46px;display:grid;place-items:center;border:1px solid #3b827e;border-radius:14px;color:var(--accent);background:#103a46;font-size:23px}.brand{font-size:20px;font-weight:750}.tag{color:var(--muted);font-size:12px;margin-top:3px}
+.hero{max-width:720px}.eyebrow{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-2.5px;margin:16px 0 20px}h1 span{color:var(--accent)}.intro{max-width:650px;color:var(--muted);font-size:17px;line-height:1.75;margin:0}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}.panel{padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(16,43,61,.82)}h2{margin:0 0 16px;font-size:16px}.topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.topic{padding:12px 13px;border-radius:11px;background:#15384b;color:#dceaf0;font-size:13px}.topic b{color:var(--accent);margin-right:7px}.examples{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.9}.chat-note{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.6}footer{border-top:1px solid var(--line);margin-top:54px;padding-top:20px;color:#7894a4;font-size:12px}
+@media(max-width:700px){.shell{padding-top:28px}header{margin-bottom:48px}.content{grid-template-columns:1fr}}@media(max-width:390px){.topics{grid-template-columns:1fr}}
+</style>
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+</head>
+<body>
+<main class="shell">
+<header><div class="mark" aria-hidden="true">↗</div><div><div class="brand">WindAssist</div><div class="tag">WIND TURBINE TECHNICAL SUPPORT</div></div></header>
+<section class="hero"><div class="eyebrow">Wind energy • Operations • Maintenance</div><h1>Technical support for a <span>stronger</span> wind future.</h1><p class="intro">WindAssist is a learning and support chatbot designed to help wind-energy professionals explore turbine components, understand operating principles, assess common symptoms, and review maintenance and safety considerations.</p></section>
+<section class="content" aria-label="Chatbot information">
+<div class="panel"><h2>What can WindAssist help with?</h2><div class="topics">
+<div class="topic"><b>01</b> Turbine components</div><div class="topic"><b>02</b> Operating principles</div><div class="topic"><b>03</b> Alarm assessment</div><div class="topic"><b>04</b> Fault support</div><div class="topic"><b>05</b> Turbine status</div><div class="topic"><b>06</b> Maintenance</div><div class="topic"><b>07</b> Safety guidance</div><div class="topic"><b>08</b> Technical escalation</div>
+</div></div>
+<div class="panel"><h2>Try asking</h2><ul class="examples"><li>What are the major components of a wind turbine?</li><li>How does a gearbox work?</li><li>What can cause generator overheating?</li><li>How is turbine vibration monitored?</li><li>What safety precautions are needed during maintenance?</li></ul><p class="chat-note">Open the chat icon at the bottom-right of this page to start a conversation with WindAssist.</p></div>
+</section>
+<footer>WindAssist • Educational project demonstration. Always follow site-specific procedures, manufacturer documentation and applicable safety requirements.</footer>
+</main>
+<df-messenger chat-title="WindAssist" agent-id="88d4eb63-1f08-4636-883e-a872b613670c" language-code="en"></df-messenger>
+</body>
+</html>
